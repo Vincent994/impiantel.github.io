@@ -1,33 +1,33 @@
 /* Variabili CSS per i temi */
 :root {
     --bg-primary: #ffffff;
-    --bg-secondary: #fafaf8;
+    --bg-secondary: #faf8f3;
     --bg-card: #ffffff;
     --text-primary: #1a1a1a;
     --text-secondary: #5a5a5a;
     --accent-color: #001f3f;
     --accent-hover: #003366;
-    --accent-secondary: #c7a341;
-    --accent-secondary-hover: #d4b356;
+    --accent-secondary: #d4a140;
+    --accent-secondary-hover: #e6b44d;
     --border-color: #e5e5e5;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow: 0 1px 3px rgba(212, 161, 64, 0.15);
+    --shadow-hover: 0 4px 12px rgba(212, 161, 64, 0.25);
     --overlay: rgba(0, 0, 0, 0.7);
 }
 
 [data-theme="dark"] {
     --bg-primary: #0d0d0d;
-    --bg-secondary: #161616;
+    --bg-secondary: #1a1612;
     --bg-card: #1f1f1f;
     --text-primary: #e8e8e8;
     --text-secondary: #a0a0a0;
-    --accent-color: #1e4d7b;
-    --accent-hover: #2a5f8f;
+    --accent-color: #2a5f8f;
+    --accent-hover: #3a7ab5;
     --accent-secondary: #d4a747;
-    --accent-secondary-hover: #e0b658;
+    --accent-secondary-hover: #e5b858;
     --border-color: #2a2a2a;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --shadow: 0 1px 3px rgba(212, 161, 64, 0.2);
+    --shadow-hover: 0 4px 12px rgba(212, 161, 64, 0.3);
     --overlay: rgba(0, 0, 0, 0.85);
 }
 
@@ -55,7 +55,7 @@ body {
 /* Header e navigazione */
 header {
     background-color: var(--bg-card);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 3px solid var(--accent-secondary);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -77,6 +77,20 @@ header {
     font-weight: 600;
     color: var(--accent-color);
     letter-spacing: -0.02em;
+    position: relative;
+    padding-left: 12px;
+}
+
+.logo h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background: var(--accent-secondary);
+    border-radius: 2px;
 }
 
 .nav-menu {
@@ -92,28 +106,45 @@ header {
     font-size: 0.95rem;
     transition: color 0.2s ease;
     letter-spacing: 0.01em;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-secondary);
+    transition: width 0.3s ease;
 }
 
 .nav-menu a:hover {
     color: var(--accent-secondary);
 }
 
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
 .theme-toggle {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
+    background: var(--accent-secondary);
+    border: 2px solid var(--accent-secondary);
     border-radius: 6px;
     padding: 0.5rem 0.75rem;
     cursor: pointer;
     font-size: 0.9rem;
     transition: all 0.2s ease;
-    color: var(--text-secondary);
-    font-weight: 500;
+    color: #1a1a1a;
+    font-weight: 600;
 }
 
 .theme-toggle:hover {
-    background: var(--bg-primary);
-    border-color: var(--accent-secondary);
-    color: var(--accent-secondary);
+    background: var(--accent-secondary-hover);
+    border-color: var(--accent-secondary-hover);
+    transform: translateY(-1px);
 }
 
 .theme-icon::before {
@@ -122,26 +153,36 @@ header {
 
 /* Hero section */
 .hero {
-    background: linear-gradient(135deg, var(--accent-color) 0%, #002b5c 100%);
+    background: linear-gradient(135deg, var(--accent-color) 0%, #002b5c 50%, var(--accent-color) 100%);
     color: white;
     padding: 5rem 0;
     position: relative;
+    border-bottom: 5px solid var(--accent-secondary);
 }
 
-.hero::after {
+.hero::before {
     content: '';
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
     right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent-secondary-hover) 100%);
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 100px,
+        rgba(212, 161, 64, 0.05) 100px,
+        rgba(212, 161, 64, 0.05) 101px
+    );
+    pointer-events: none;
 }
 
 .hero-content {
     max-width: 800px;
     margin: 0 auto;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content h2 {
@@ -150,6 +191,7 @@ header {
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero-content p {
@@ -162,26 +204,28 @@ header {
 /* Buttons */
 .btn {
     display: inline-block;
-    padding: 0.875rem 2.25rem;
+    padding: 1rem 2.5rem;
     border-radius: 6px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     transition: all 0.2s ease;
     border: none;
     cursor: pointer;
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 .btn-primary {
     background-color: var(--accent-secondary);
     color: #1a1a1a;
+    box-shadow: 0 4px 15px rgba(212, 161, 64, 0.4);
 }
 
 .btn-primary:hover {
     background-color: var(--accent-secondary-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(199, 163, 65, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(212, 161, 64, 0.6);
 }
 
 /* Sezioni */
@@ -191,13 +235,13 @@ section {
 
 section h2 {
     text-align: center;
-    font-size: 2rem;
+    font-size: 2.25rem;
     margin-bottom: 3.5rem;
     color: var(--accent-color);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     position: relative;
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
 }
 
 section h2::after {
@@ -206,9 +250,22 @@ section h2::after {
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
+    width: 80px;
+    height: 4px;
     background: var(--accent-secondary);
+    border-radius: 2px;
+}
+
+section h2::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background: var(--accent-secondary);
+    border-radius: 2px;
 }
 
 /* Services */
@@ -226,9 +283,9 @@ section h2::after {
     background-color: var(--bg-card);
     padding: 2.25rem;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--accent-secondary);
     box-shadow: var(--shadow);
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     position: relative;
 }
 
@@ -237,29 +294,23 @@ section h2::after {
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--accent-secondary);
-    border-radius: 8px 8px 0 0;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.service-card:hover::before {
-    opacity: 1;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent-secondary-hover) 100%);
+    border-radius: 6px 6px 0 0;
 }
 
 .service-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
-    border-color: var(--accent-secondary);
+    border-color: var(--accent-secondary-hover);
 }
 
 .service-card h3 {
     margin-bottom: 1rem;
     color: var(--accent-color);
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
 }
 
@@ -293,18 +344,31 @@ section h2::after {
 }
 
 .map-container h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--accent-color);
     margin-bottom: 1.5rem;
     letter-spacing: -0.01em;
+    position: relative;
+    padding-left: 16px;
+}
+
+.map-container h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--accent-secondary);
+    border-radius: 2px;
 }
 
 .map-wrapper {
     border-radius: 8px;
     overflow: hidden;
-    border: 2px solid var(--accent-secondary);
-    box-shadow: var(--shadow);
+    border: 3px solid var(--accent-secondary);
+    box-shadow: 0 4px 20px rgba(212, 161, 64, 0.3);
     margin-bottom: 1.5rem;
 }
 
@@ -319,10 +383,10 @@ section h2::after {
 
 .address-info {
     background-color: var(--bg-card);
-    padding: 1.5rem;
+    padding: 1.75rem;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--accent-secondary);
+    border: 2px solid var(--accent-secondary);
+    border-left: 6px solid var(--accent-secondary);
 }
 
 .address-info p {
@@ -337,8 +401,8 @@ section h2::after {
 }
 
 .address-info strong {
-    color: var(--accent-color);
-    font-weight: 600;
+    color: var(--accent-secondary);
+    font-weight: 700;
 }
 
 /* Gallery Page */
@@ -354,11 +418,25 @@ section h2::after {
 }
 
 .page-header h1 {
-    font-size: 2.5rem;
-    font-weight: 600;
+    font-size: 2.75rem;
+    font-weight: 700;
     color: var(--accent-color);
     letter-spacing: -0.03em;
     margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1rem;
+}
+
+.page-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent-secondary);
+    border-radius: 2px;
 }
 
 .page-header p {
@@ -377,31 +455,15 @@ section h2::after {
     overflow: hidden;
     border-radius: 8px;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
+    border: 3px solid var(--accent-secondary);
     box-shadow: var(--shadow);
     transition: all 0.3s ease;
 }
 
-.gallery-item::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent-secondary-hover) 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.gallery-item:hover::after {
-    opacity: 1;
-}
-
 .gallery-item:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--shadow-hover);
-    border-color: var(--accent-secondary);
+    border-color: var(--accent-secondary-hover);
 }
 
 .gallery-item img {
@@ -419,11 +481,12 @@ section h2::after {
 .gallery-caption {
     padding: 1.75rem;
     background-color: var(--bg-card);
+    border-top: 3px solid var(--accent-secondary);
 }
 
 .gallery-caption h4 {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 700;
     color: var(--accent-color);
     margin-bottom: 0.5rem;
     letter-spacing: -0.01em;
@@ -463,23 +526,24 @@ section h2::after {
     background-color: var(--bg-card);
     padding: 2rem;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--accent-secondary);
     box-shadow: var(--shadow);
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     position: relative;
-    border-left: 4px solid var(--accent-secondary);
+    border-left: 6px solid var(--accent-secondary);
 }
 
 .feature-item:hover {
     box-shadow: var(--shadow-hover);
-    border-left-color: var(--accent-secondary-hover);
+    border-left-width: 8px;
+    transform: translateX(4px);
 }
 
 .feature-item h4 {
     color: var(--accent-color);
     margin-bottom: 0.75rem;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.1rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
 }
 
@@ -491,10 +555,28 @@ section h2::after {
 
 /* Footer */
 footer {
-    background-color: var(--accent-color);
-    color: rgba(255, 255, 255, 0.8);
+    background: linear-gradient(135deg, var(--accent-color) 0%, #002b5c 100%);
+    color: rgba(255, 255, 255, 0.9);
     padding: 3rem 0;
-    border-top: 3px solid var(--accent-secondary);
+    border-top: 5px solid var(--accent-secondary);
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 150px,
+        rgba(212, 161, 64, 0.05) 150px,
+        rgba(212, 161, 64, 0.05) 151px
+    );
+    pointer-events: none;
 }
 
 .footer-content {
@@ -503,22 +585,25 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 2rem;
+    position: relative;
+    z-index: 1;
 }
 
 .footer-info p {
     margin: 0.5rem 0;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
 }
 
 .footer-info strong {
     color: var(--accent-secondary);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .footer-info a {
     color: var(--accent-secondary);
     text-decoration: none;
     transition: color 0.2s ease;
+    font-weight: 600;
 }
 
 .footer-info a:hover {
