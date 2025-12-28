@@ -192,6 +192,7 @@ header {
     letter-spacing: -0.03em;
     line-height: 1.2;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
 }
 
 .hero-content p {
@@ -199,6 +200,7 @@ header {
     margin-bottom: 2.5rem;
     opacity: 0.95;
     font-weight: 400;
+    color: #ffffff;
 }
 
 /* Buttons */
@@ -266,6 +268,10 @@ section h2::before {
     height: 4px;
     background: var(--accent-color);
     border-radius: 2px;
+}
+
+section h3 {
+    color: var(--accent-color);
 }
 
 /* Services */
