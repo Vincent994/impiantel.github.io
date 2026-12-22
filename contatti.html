@@ -1,0 +1,418 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Impiantel | Impianti elettrici e fotovoltaici</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0c2139;font:17px/1.5 Arial,sans-serif}header,section,footer{padding:0 7%}header,nav,.actions,footer{display:flex;align-items:center;gap:24px}header,footer{justify-content:space-between;height:82px}a{color:inherit;text-decoration:none}nav{gap:36px;font-size:15px;font-weight:bold}nav a:hover{text-decoration:underline;text-underline-offset:7px}.logo{display:flex;align-items:center;font:bold 29px Arial;letter-spacing:-1.6px}.logo svg{width:39px;margin-right:8px}.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:15px 23px;border:0;border-radius:7px;background:#ffcd37;color:#0c2139;font:bold 16px Arial;cursor:pointer}.btn:hover,button:hover{filter:brightness(.92)}header .btn{background:#0c2139;color:white;font-size:15px}#home{background:linear-gradient(90deg,rgba(3,17,36,.94),rgba(4,21,43,.68) 37%,transparent 80%),url(ingresso-giorno-27.jpg) center/cover;color:white;padding-block:clamp(72px,7vw,125px)}small{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}small:before{content:'';width:34px;height:3px;background:#ffcb27}h1,h2{letter-spacing:-.055em;line-height:1.04;margin:23px 0}h1{font-size:clamp(46px,5.6vw,96px)}h1 span{color:#ffd048}#home p{max-width:510px;font-size:20px;color:#e3eaf3;margin-bottom:32px}.actions{flex-wrap:wrap;gap:14px}.outline{background:transparent;color:white;border:1px solid #ffffff99}.btn svg{width:19px}section{padding-block:70px}h2{font-size:clamp(35px,3.6vw,65px)}#list{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:35px}details{border:1px solid #dae1e9;padding:26px;border-radius:12px;align-self:start}summary{cursor:pointer;list-style:none;font-size:21px;font-weight:bold;letter-spacing:-.6px}summary::-webkit-details-marker{display:none}summary svg{display:block;width:46px;color:#125496;margin-bottom:24px}summary:before{content:'+';float:right;font-weight:400}details[open] summary:before{content:'−'}details p{color:#48596a}details a{font-size:15px;font-weight:bold;text-decoration:underline}#preventivo{background:#eff4f9;display:grid;grid-template-columns:1fr 1fr;gap:5vw}label{display:block;font-weight:bold;font-size:15px}textarea,select,input{font:16px Arial;width:100%;margin:6px 0 16px;padding:14px;border:1px solid #bac8d6;border-radius:6px;background:#fff;color:#0b243f;color-scheme:light;caret-color:#0b243f}
+#preventivo option,#preventivo optgroup{background:#fff;color:#0b243f}
+#preventivo input::placeholder,#preventivo textarea::placeholder{color:#546579;opacity:1}
+#preventivo :is(input,textarea,select):focus-visible{outline:2px solid #ffca55;outline-offset:2px}
+#preventivo :is(input,textarea,select):-webkit-autofill{-webkit-text-fill-color:#0b243f}footer{background:#0c2139;color:white;font-size:15px}
+@media(max-width:900px){nav{display:none}#list{grid-template-columns:1fr 1fr}#preventivo{grid-template-columns:1fr}}@media(max-width:600px){header,section,footer{padding-inline:5%}header{gap:4px;height:70px}.logo{font-size:21px}.logo svg{width:29px;margin-right:4px}header .btn{padding:12px;font-size:13px}header .btn span{display:none}#home{background-position:66% center;background-image:linear-gradient(#04172dc9,#04172d70),url(ingresso-giorno-27.jpg);padding-block:68px}#home p{font-size:18px}#list{grid-template-columns:1fr}section{padding-block:48px}.actions .btn{font-size:14px;padding:15px 13px;gap:8px}summary svg{display:inline-block;vertical-align:middle;width:32px;margin:0 14px 0 0}}
+
+@font-face{font-family:Manrope;src:url(Manrope_400Regular.ttf)}@font-face{font-family:Manrope;src:url(Manrope_700Bold.ttf);font-weight:700}
+body,.logo,button,.btn,input,select,textarea{font-family:Manrope,sans-serif}
+.cover{background:#07192d;position:relative;isolation:isolate;color:white;overflow:hidden}
+header{height:92px;margin:0 6%;padding:0;border-bottom:1px solid #ffffff45;position:relative;z-index:3}
+.logo{letter-spacing:-1.7px;font-size:30px}.logo svg{width:37px}
+header .btn,button{background:#ffca55;color:#07192d;border-radius:40px}#toggle{display:none}
+.photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.points{height:100%;aspect-ratio:1942/809;position:absolute;left:53%;transform:translateX(-53%);background:linear-gradient(90deg,#031328de 12%,#04152985 40%,transparent 68%),linear-gradient(#05162b88,transparent 34%),url(ingresso-giorno-27.jpg) center/cover}
+.points button,.explore i{width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;font:24px Arial}
+.points button{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;font:17px/1 Arial;color:#10243a;box-shadow:0 1px 5px #07192d55;background:#ffffffe0;transition:.2s}
+.points span{position:absolute;bottom:calc(100% + 15px);background:white;padding:7px 13px;border-radius:8px;white-space:nowrap;font:bold 14px Manrope;opacity:0;pointer-events:none}
+.points button:is(:hover,:focus){background:#ffca55}.points button:is(:hover,:focus) span{opacity:1}
+#home{background:none;padding:6vw 6% 6.5vw;pointer-events:none}h1{font-size:clamp(72px,7vw,138px);line-height:1;letter-spacing:-.065em;margin:0}
+#home p{font-size:clamp(17px,1.35vw,25px);max-width:23em;line-height:1.55;margin:26px 0 36px}
+.explore{display:inline-flex;align-items:center;gap:14px;font-weight:bold;pointer-events:auto;font-size:16px}.explore i{border:1px solid #ffca55;color:#ffca55;width:45px;height:45px}.explore:hover i{background:#ffca55;color:#07192d}
+section,footer{padding-inline:6%}#servizi{padding-block:5vw 7vw}h2{margin:0 0 28px;font-size:clamp(32px,3.3vw,68px)}
+#list{gap:0;border-block:1px solid #cad4dd}details{border:none;border-radius:0;padding:24px 1.6vw}details+details{border-left:1px solid #cad4dd}summary{font-size:clamp(17px,1.48vw,26px)}summary svg{color:#14539c}summary:before{font-size:24px}details[open]{background:#edf5fc}
+#preventivo{background:#0b243f;color:white}#preventivo p{max-width:390px;color:#cad9e8}footer{background:#081b30}
+@media(min-width:1900px){.points{min-width:100%;height:auto;min-height:100%}}
+@media(max-width:1050px){#home p{max-width:36vw}.points{left:49%;transform:translateX(-49%)}}
+@media(max-width:900px){#toggle{display:block;color:white;background:none;padding:4px;font-size:24px}header .btn{margin-left:auto}nav.open{display:grid;position:absolute;top:100%;width:100%;background:#0b243f;padding:24px;gap:22px}#list{grid-template-columns:1fr}details+details{border-left:0;border-top:1px solid #cad4dd}summary svg{display:inline-block;vertical-align:middle;width:34px;margin:0 14px 0 0}#servizi{padding-block:48px}}
+@media(max-width:850px){.photo{position:relative;height:61vw;z-index:0}.points{right:0;left:auto;transform:none;background:linear-gradient(#07192d,transparent 30%),url(ingresso-giorno-27.jpg) center/cover}.points button{width:20px;height:20px;font-size:16px}#home{padding:42px 6% 0}#home p{max-width:440px;margin:18px 0 22px}h1{font-size:clamp(50px,12vw,80px)}header{gap:10px;height:74px}.logo{font-size:22px}.logo svg{width:27px}header .btn{font-size:12px;padding:12px}.explore i{width:35px;height:35px}.explore{font-size:14px}}
+@media(max-width:385px){header{margin:0 4%;gap:5px}.logo{font-size:19px}header .btn{font-size:11px;padding:10px}}
+
+
+@media(min-width:901px){
+#list{grid-template-columns:repeat(12,1fr)}details{grid-column:span 4}details:nth-child(n+4){grid-column:span 3}
+details:nth-child(4){border-left:0}details:nth-child(n+4){border-top:1px solid #cad4dd}
+}
+.points button::before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%}
+.points button[data-index="5"] span{right:-16px}
+.points button:focus-visible{outline:3px solid #ffca55;outline-offset:6px}
+@media(min-width:851px){
+.cover{min-height:calc(var(--ratio) + clamp(72px,6.3vw,100px));display:flex;flex-direction:column;justify-content:center}
+header{height:clamp(72px,6.3vw,100px)}
+#home{padding:3vw 5% 4vw;margin:auto 0}
+#home p{max-width:34vw;font-size:clamp(16px,1.35vw,25px);margin:1.6vw 0 2vw}
+h1{font-size:6.5vw}
+.points{width:100%;height:auto;aspect-ratio:auto;inset:auto 0 0;transform:none;height:var(--ratio);background:linear-gradient(90deg,#031328b5,#03132870 34%,transparent 55%),linear-gradient(#07192d80,transparent 15%),url(ingresso-giorno-27.jpg) center/100% 100%}
+}
+@media(max-width:850px){
+.photo{height:calc(var(--ratio)*1.48)}
+.points{width:148%;aspect-ratio:auto;background:linear-gradient(#07192d80,transparent 14%),url(ingresso-giorno-27.jpg) center/100% 100%}
+.points button[data-index="4"] span{left:-15px}
+}
+:root{--ratio:41.615vw}@media(max-width:850px){.points button[data-index="0"] span{left:-15px}}
+
+#list{display:block;border:0}
+#list section{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3vw;margin-top:3rem}
+#list h3{grid-column:1/-1;font-size:clamp(23px,2vw,34px);letter-spacing:-.04em;margin:0 0 18px}
+#list details{grid-column:auto;border:0;border-top:1px solid #c8d4e0;padding:20px 0;background:none}
+#list summary{display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.26vw,22px);line-height:1.35}
+#list summary svg{flex:0 0 32px;width:32px;margin:0}
+#list summary:before{order:3;margin-left:auto}
+#list details[open] summary,#list summary:hover{color:#14539c}
+#list details p{font-size:16px}
+@media(max-width:900px){#list section{grid-template-columns:1fr;margin-top:32px}}
+.points button[data-index="9"] span{bottom:auto;top:calc(100% + 10px);right:-12px}
+@media(min-width:851px){.points{min-height:0}}
+@media(max-width:850px){.points button[data-index="9"] span{right:auto;left:-85px}}
+/* Luce lungo il bordo della testata */
+header::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#ffca55 76%,#fff5cd 86%,transparent 100%) -50% 0/30% 100% no-repeat}
+.points button:is(:hover,:focus-visible){z-index:2;box-shadow:0 0 0 3px #ffca5538,0 1px 5px #07192d55}
+.points button::after{content:"";position:absolute;inset:-1px;border:1px solid #ffe6a1;border-radius:50%;opacity:0;pointer-events:none}
+.points span{box-shadow:0 6px 24px #04162938}
+#list details{position:relative}
+#list details::before{content:"";position:absolute;top:-2px;left:0;right:0;height:3px;background:#ffca55;transform-origin:left;transform:scaleX(0)}
+#list details[open]::before{transform:scaleX(1)}
+#list details[open]{background:linear-gradient(#eef5fb,transparent 90%)}
+#list details[open] summary svg{color:#0c2139;background:#ffca55;border-radius:50%;padding:5px}
+#list details[open] summary::before{content:"+";transform:rotate(45deg)}
+#list summary:focus-visible{outline:2px solid #14539c;outline-offset:5px}
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+@keyframes current{to{background-position:150% 0}}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes signal{0%{opacity:0;transform:scale(.94)}20%{opacity:.6}100%{opacity:0;transform:scale(1.5)}}
+header::after{animation:current 1.45s ease-out .12s both}
+#home h1{animation:arrive .65s ease-out}
+#home p,.explore{animation:arrive .6s ease-out .13s backwards}
+.points button::after{animation:signal 1.15s ease-out var(--delay,.6s) 1}
+.points button:nth-child(2n){--delay:.83s}
+.points button:nth-child(3n){--delay:1.04s}
+.points button:nth-child(4n){--delay:1.25s}
+.points button:is(:hover,:focus-visible)::after{animation:signal 1s ease-out 1}
+.points span{transform:translateY(5px);transition:opacity .18s,transform .18s}
+.points button:is(:hover,:focus) span{transform:none}
+#list details::before{transition:transform .36s ease-out}
+#list summary::before,#list summary svg,.explore i,.btn,#submitBtn{transition:transform .23s,background-color .23s,color .23s,box-shadow .23s}
+#list details[open] p{animation:arrive .28s ease-out}
+@media (hover:hover){
+.btn:hover,#submitBtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px #ffca5538}
+.explore:hover i{transform:translateY(4px)}
+#list summary:hover svg{transform:scale(1.08)}
+}
+}
+@media (prefers-reduced-motion:reduce){.points button{transition:none}}
+#city{margin-bottom:0}
+
+.cityBox{position:relative}
+#city{padding-right:42px}
+#city.valid{border-color:#65dcb0;box-shadow:inset 0 0 0 1px #65dcb0}
+.cityBox:has(.valid)::after{pointer-events:none;content:"✓";position:absolute;right:15px;top:17px;font-size:21px;color:#08734d;font-weight:bold}
+#places{position:relative;max-height:min(230px,38vh);overflow:auto;background:white;color:#0b243f;border-radius:8px;box-shadow:0 10px 24px #0004;margin:3px 0;padding:0;list-style:none}
+#places li{padding:12px 14px;cursor:pointer;font-size:16px;border-bottom:1px solid #e8edf2}
+#places li:hover,#places [aria-selected=true]{background:#ffedbb}
+#cityStatus{font-size:14px;display:block;margin:6px 0 16px;color:#ccdaea}
+#cityStatus.good{color:#82ebbc}#cityStatus.bad{color:#ffd196}
+
+.picker{margin-bottom:18px}
+#pickToggle{width:100%;margin-top:6px;justify-content:space-between;text-align:left;background:white;color:#0b243f;border:1px solid #bac8d6;border-radius:6px;padding:14px;font:400 16px Manrope,sans-serif}
+#pickToggle::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px 0}
+#pickToggle[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-4px}
+#pickPanel{margin-top:5px;color:#0b243f;background:white;border-radius:8px;overflow:hidden}
+#service{max-height:min(340px,44vh);overflow-y:auto;overscroll-behavior:contain}
+#service fieldset{margin:0;padding:0;border:0;min-width:0}
+#service legend{width:100%;padding:10px 14px;font-size:14px;font-weight:bold;background:#e8eff6;color:#184d7a}
+#service label{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:44px;font-weight:400;cursor:pointer}
+#service label:hover{background:#f2f6fa}
+#service label:has(:checked){background:#fff3ce}
+#service input{width:19px;height:19px;margin:0;padding:0;flex:none;accent-color:#10568e;cursor:pointer}
+#service input:focus-visible{outline-color:#10568e}
+.pickActions,#chosen{display:flex;gap:8px;flex-wrap:wrap}
+.pickActions{justify-content:space-between;border-top:1px solid #d5dfeb;padding:8px}
+.pickActions button,#chosen button{font:700 14px Manrope,sans-serif;padding:9px 12px}
+#clearChoices{background:white;color:#14539c}
+#chosen:not(:empty){margin-top:10px}
+#chosen button{background:#203e5c;color:white;border:1px solid #52718d;gap:10px;text-align:left}
+#chosen button::after{content:"×";font-size:20px;line-height:1;color:#ffda82}
+#chosen button:hover{border-color:#ffda82}
+#pickError{color:#ffd196;font-size:14px}
+#info{line-height:1.55;resize:vertical;min-height:155px}
+#result{margin-top:10px;font-size:15px;color:#cbeedc}
+
+.villa-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;pointer-events:none}
+.lighting{display:inline-flex;pointer-events:auto;background:#081d34e8;border:1px solid #ffffff65;border-radius:32px;padding:4px;box-shadow:0 3px 16px #04182a38}
+.lighting button{padding:0 15px;height:42px;font:700 15px Manrope,sans-serif;gap:7px;background:transparent;color:#fff}
+.lighting svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lighting button[aria-pressed=true]{background:#ffca55;color:#07192d}
+.lighting button[aria-pressed=false]:hover{background:#ffffff1a}
+.lighting button:focus-visible{outline:2px solid white;outline-offset:2px}
+#nightImage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.is-night #nightImage{opacity:1}
+.is-night .points button:not(:hover):not(:focus){background:#fff5daed;box-shadow:0 0 0 2px #ffc75338}
+#lightError:not(:empty){display:block;font-size:14px;margin-top:8px}
+@media(min-width:851px) and (max-width:1120px){.villa-actions{flex-direction:column;align-items:start}}
+@media(max-width:850px){.villa-actions{padding-bottom:18px}}
+@media(max-width:470px){.villa-actions{gap:12px;justify-content:space-between}.lighting button{font-size:13px;padding:0 9px;gap:4px}.lighting svg{width:16px;height:16px}.villa-actions .explore{font-size:13px;gap:6px}.villa-actions .explore i{width:26px;height:26px;font-size:17px}}
+@media(prefers-reduced-motion:no-preference){#nightImage{transition:opacity .55s ease-in-out}.lighting button{transition:background .22s,color .22s}}
+
+#contatti{height:auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:16px;padding-block:16px;border-top:1px solid #ffffff24}
+#contatti strong{font-size:14px;letter-spacing:.04em}
+.contact-links{display:flex;flex-flow:row nowrap;align-items:center;gap:4px;margin-left:auto}
+.contact-links a,.to-top{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.contact-links a{color:#ffca55}
+#contatti .contact-links a:is(:hover,:focus-visible){color:#fff}
+.contact-links svg{width:19px;height:19px;stroke-width:1.55}
+.contact-links a:focus-visible{outline:2px solid #ffca55;outline-offset:-3px;border-radius:50%}
+#contatti a[href]:is(:hover,:focus-visible){color:#ffca55}
+.to-top{gap:7px;font-size:14px}
+.to-top b{font:20px Arial}
+@media(max-width:480px){#contatti{padding:10px 4%;gap:0}#contatti strong{font-size:12px}.to-top span{display:none}.contact-links{gap:0}}
+.sendActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.sendActions button{gap:8px;min-height:46px;padding:12px 18px;font-size:15px}
+.sendActions svg{width:20px;height:20px}
+#emailBtn{background:white;color:#0b243f}
+#copyBtn{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+#preventivo #sendHint{font-size:14px;max-width:none;margin:12px 0}
+@media(max-width:500px){.sendActions button{padding-inline:13px}.sendActions button:not(#copyBtn){flex:1}.sendActions #copyBtn{width:100%}}
+</style>
+<body><main><div class="cover" id="inizio">
+<header><a class="logo" href="#inizio"><svg viewBox="0 0 42 40" fill="#ffca55"><path d="M1 25 14 2h10L11 25zm12 13L33 2h9L22 38z"/></svg>Impiantel</a><nav id="menu"><a href="#inizio">Home</a><a href="#servizi">Servizi</a><a href="#contatti">Contatti</a></nav><a class="btn" href="#preventivo">Richiedi preventivo ↗</a><button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button></header>
+<section id="home"><h1>La casa<br>prende vita.</h1><p>Realizziamo e ripariamo impianti elettrici per case e locali commerciali. Esplora la villa per scoprire i nostri servizi.</p><div class="villa-actions"><div class="lighting" role="group" aria-label="Illuminazione della villa">
+<button type="button" aria-pressed="true" id="dayMode"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Giorno</button>
+<button type="button" aria-pressed="false" id="nightMode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.3 11.3Z"/></svg>Notte</button>
+</div><a class="explore" href="#servizi"><i>↓</i> Esplora i servizi</a></div><span id="lightError" role="status"></span></section>
+<div class="photo"><div class="points" role="group" aria-label="Impianti della villa, del giardino e del cancello"><img alt="" id="nightImage" src="ingresso-notte-27.jpg" decoding="async"><button type="button" style="left:68%;top:24%" data-index="1">+<span>Fotovoltaico</span></button><button type="button" style="left:55%;top:56%" data-index="0">+<span>Impianti elettrici</span></button><button type="button" style="left:76%;top:36%" data-index="2">+<span>Domotica</span></button><button type="button" style="left:91%;top:45%" data-index="5">+<span>Telecamere TLC</span></button><button type="button" style="left:49%;top:80%" data-index="4">+<span>Luci da giardino</span></button><button type="button" style="left:81%;top:76%" data-index="3">+<span>Cancello automatico</span></button><button type="button" style="left:65%;top:70%" data-index="6">+<span>Videocitofono</span></button><button type="button" style="left:61%;top:10.5%" data-index="9">+<span>Installazione antenne TV</span></button></div></div></div>
+<section id="servizi"><h2>Cosa possiamo fare per te?</h2><div id="list"></div></section>
+<section id="preventivo"><div><h2>Prepara la richiesta di preventivo</h2><p id="area"></p><p>Spunta qui i servizi che vuoi includere e indica il comune. La richiesta si aggiorna mentre compili il modulo. Aggiungi i dettagli del lavoro e scegli se contattarci su WhatsApp o via email.</p><div class="actions" id="links"></div></div><form><div class="picker">
+<label for="pickToggle">Servizi richiesti</label>
+<button type="button" id="pickToggle" aria-expanded="false" aria-controls="pickPanel" aria-describedby="pickError">Scegli uno o più servizi</button>
+<div id="pickPanel" hidden><div id="service"></div><div class="pickActions"><button type="button" id="clearChoices">Deseleziona tutto</button><button type="button" id="pickDone">Fatto</button></div></div>
+<div id="chosen" aria-label="Servizi selezionati"></div>
+<span role="alert" id="pickError"></span></div><label for="city">Comune dell’intervento</label><div class="cityBox"><input id="city" required maxlength="110" autocomplete="off" spellcheck="false" placeholder="Scrivi il nome del comune" role="combobox" aria-controls="places" aria-autocomplete="list" aria-expanded="false" aria-describedby="cityStatus"><ul role="listbox" aria-label="Comuni suggeriti" id="places" hidden></ul></div><span id="cityStatus" role="status">Comuni italiani · Elenco ISTAT del 21/02/2026</span><label>Di cosa hai bisogno?<textarea required id="info" rows="6" placeholder="La richiesta apparirà qui. Puoi già scrivere i dettagli del lavoro."></textarea></label><div class="sendActions"><button type="submit" value="whatsapp" id="submitBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9 9 0 1 1 3 3L2 22z M8 7l2 3-1 1q1 3 4 4l1-1 3 1q0 3-3 3Q6 16 6 9q0-2 2-2Z"/></svg>WhatsApp</button><button type="submit" value="email" id="emailBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5H22V19H2ZM2 6l10 8L22 6"/></svg>Email</button><button type="submit" value="copy" id="copyBtn">Copia testo</button></div><p id="sendHint">Si apre una bozza nell’app scelta. Controlla il messaggio e premi Invia per confermare.</p><div id="result" aria-live="polite"></div></form></section></main>
+<footer id="contatti"><strong>IMPIANTEL</strong><a class="to-top" href="#inizio" aria-label="Torna su"><span>Torna su</span><b aria-hidden="true">↑</b></a><address class="contact-links" aria-label="Contatti"><a href="https://wa.me/3938383838" aria-label="WhatsApp +39 38383838" title="WhatsApp +39 38383838" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9 9 0 1 1 3 3L2 22z M8 7l2 3-1 1q1 3 4 4l1-1 3 1q0 3-3 3Q6 16 6 9q0-2 2-2Z"/></svg></a><a href="tel:+3938383838" aria-label="Chiama +39 38383838" title="Chiama +39 38383838"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6q0-3 2-3Z"/></svg></a><a href="mailto:vin@sis.com" aria-label="Scrivi a vin@sis.com" title="Scrivi a vin@sis.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5H22V19H2ZM2 6l10 8L22 6"/></svg></a></address></footer>
+<script src="luce.js?v=23"></script><script src="comuni.js"></script><script>
+(()=>{
+const comune=document.getElementById('city'),places=document.getElementById('places'),cityStatus=document.getElementById('cityStatus');
+const cleanCity=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const towns=comuniItalia.map(([name,province,other])=>({
+ label:name+' ('+province+')',province:province.toLowerCase(),keys:[name,other].filter(Boolean).map(cleanCity)
+}));
+let confirmedCity='', suggestions=[], activeTown=-1;
+function matchCity(value){
+ const parts=value.match(/^(.+?)\s*\(([a-z]{2})\)$/i);
+ const key=cleanCity(parts?parts[1]:value);
+ const prov=parts?parts[2].toLowerCase():'';
+ const typed=value.match(/^(.+?)[,\s]+([a-z]{2})$/i);
+ if(!key)return {matches:[],exact:[]};
+ const exact=[],prefix=[];
+ for(const town of towns){
+  if(prov&&town.province!==prov)continue;
+  if(town.keys.includes(key)||(typed&&typed[2].toLowerCase()===town.province&&town.keys.includes(cleanCity(typed[1]))))exact.push(town);
+  else if(prefix.length<8&&town.keys.some(k=>k.startsWith(key)||(k+town.province).startsWith(key)))prefix.push(town);
+ }
+ return {matches:exact.concat(prefix).slice(0,8),exact};
+}
+function closeCities(){
+ places.hidden=true;comune.setAttribute('aria-expanded','false');comune.removeAttribute('aria-activedescendant');activeTown=-1;
+}
+function chooseCity(town){
+ comune.value=town.label;
+ document.getElementById('result').replaceChildren();
+ comune.focus();checkCity(false);
+}
+function checkCity(show){
+ const value=comune.value.trim(),{matches,exact}=matchCity(value);
+ confirmedCity=exact.length===1?exact[0].label:'';
+ const invalid=value&&!matches.length,ambiguous=exact.length>1;
+ const message=confirmedCity?'✓ '+confirmedCity:!value?'Comuni italiani · Elenco ISTAT del 21/02/2026':ambiguous?'Scegli la provincia del comune.':invalid?'Comune non trovato. Controlla il nome o indica il comune della frazione.':'Continua a scrivere o scegli un comune.';
+ comune.setCustomValidity(confirmedCity?'':value?message:'Inserisci il comune dell’intervento.');
+ comune.classList.toggle('valid',!!confirmedCity);
+ comune.setAttribute('aria-invalid',String(!!invalid||!!value&&!show&&!confirmedCity));
+ cityStatus.textContent=message;
+ cityStatus.className=confirmedCity?'good':invalid||ambiguous?'bad':'';
+ closeCities();suggestions=matches;
+ if(show&&matches.length&&!(matches.length===1&&value===confirmedCity)){
+  places.replaceChildren();
+  matches.forEach((town,i)=>{
+   const li=document.createElement('li');li.id='town-'+i;li.setAttribute('role','option');li.textContent=town.label;
+   li.onmousedown=e=>e.preventDefault();li.onclick=()=>chooseCity(town);places.append(li);
+  });
+  places.hidden=false;comune.setAttribute('aria-expanded','true');
+ }
+ updateRequest();
+ return !!confirmedCity;
+}
+comune.onchange=()=>{if(document.activeElement!==comune)checkCity(false)};
+comune.oninput=()=>{document.getElementById('result').replaceChildren();checkCity(true)};
+comune.onfocus=()=>checkCity(true);
+comune.onblur=()=>{checkCity(false);if(confirmedCity)comune.value=confirmedCity};
+comune.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){closeCities();return}
+ if(e.key==='Enter'&&!places.hidden){
+  e.preventDefault();
+  if(activeTown>=0)chooseCity(suggestions[activeTown]);
+  else if(confirmedCity)chooseCity(suggestions[0]);
+  else if(suggestions.length===1)chooseCity(suggestions[0]);
+  return;
+ }
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+ if(places.hidden)checkCity(true);
+ if(places.hidden)return;
+ e.preventDefault();
+ const n=suggestions.length;
+ activeTown=activeTown<0?(e.key==='ArrowDown'?0:n-1):(activeTown+(e.key==='ArrowDown'?1:-1)+n)%n;
+ Array.from(places.children).forEach((li,i)=>li.setAttribute('aria-selected',String(i===activeTown)));
+ const selected=places.children[activeTown];comune.setAttribute('aria-activedescendant',selected.id);selected.scrollIntoView({block:'nearest'});
+};
+
+
+const phone='3938383838',email='vin@sis.com',zone='';
+const items=[
+['Impianti elettrici','M23 2 6 23H18L14 38 34 15H21Z','Realizziamo nuovi impianti elettrici per abitazioni e locali commerciali. Posiamo cavi e canaline, installiamo quadri elettrici e predisponiamo prese e punti luce.'],
+['Fotovoltaico','M6 14H34L38 32H2ZM4 23H36M15 14L13 32M25 14L27 32M20 32V38M12 38H28M14 10A6 6 0 0 1 26 10M20 1V2M9 4L11 6M31 4L29 6','Valutiamo lo spazio sul tetto e i tuoi consumi, poi installiamo e colleghiamo i pannelli fotovoltaici.'],
+['Domotica','M3 19 20 4 37 19M7 16V36H33V16M13 21Q20 15 27 21M16 25Q20 21 24 25M20 29V30','Motorizziamo le tapparelle e installiamo sistemi smart per gestire luci e dispositivi da un unico comando o impostare orari automatici.'],
+['Cancelli automatici','M2 9H7V36H2ZM33 9H38V36H33ZM7 16L20 11 33 16M7 32H33M20 11V35M13 14V32M27 14V32','Automatizziamo cancelli scorrevoli e a battente in base allo spazio disponibile e al tipo di apertura.']];
+items.push(['Luci da giardino','M11 16V9Q20 -1 29 9V16ZM16 16V34H24V16M10 35H30M6 17L2 20M34 17L38 20M7 10H2M33 10H38','Illuminiamo vialetti, aiuole e ingressi con faretti e luci segnapasso. Puoi scegliere accensioni programmate o sensori di movimento.']);
+items.push(['TLC e videosorveglianza','M3 9L30 4 35 17 9 23ZM31 7L38 6 39 13 34 14M17 22L20 30H33M33 25V36M8 13L16 11','Installiamo telecamere e realizziamo i collegamenti di rete per controllare da smartphone il cancello, gli ingressi e il giardino.']);
+items.push(['Videocitofono','M12 3H28Q31 3 31 6V34Q31 37 28 37H12Q9 37 9 34V6Q9 3 12 3ZM24 12A4 4 0 1 1 16 12A4 4 0 1 1 24 12M15 21H25M15 24H25M22 30A2 2 0 1 1 18 30A2 2 0 1 1 22 30','Installiamo il videocitofono sul pilastro del cancelletto pedonale e lo colleghiamo alla serratura elettrica. Dal monitor di casa puoi vedere chi suona, rispondere e aprire il cancelletto.']);
+items.push(
+['Allarmi e antifurto','M20 3L35 9V18Q35 30 20 37Q5 30 5 18V9ZM20 12V21M20 26V28','Installiamo impianti di allarme e sistemi antifurto per proteggere gli accessi e gli ambienti interni di abitazioni e attività commerciali.'],
+['Ricarica auto e wallbox','M5 36V7Q5 4 8 4H21Q24 4 24 7V36M2 36H27M16 10L11 19H18L13 27M24 19Q30 19 30 24V28Q30 34 36 30V12L31 7','Installiamo e colleghiamo colonnine e wallbox per ricaricare l’auto elettrica in garage o nel posto auto.'],
+['Installazione antenne TV','M20 14V36M13 36H27M9 10L31 18M10 5L7 15M17 7L14 18M24 10L21 21M31 12L28 23','Installiamo e orientiamo l’antenna per il digitale terrestre, la colleghiamo alle prese TV e verifichiamo la qualità del segnale nelle stanze.'],
+['Ricerca e riparazione guasti','M27 16A11 11 0 1 1 5 16A11 11 0 1 1 27 16ZM24 24L36 36M17 9L12 17H20L15 23','Individuiamo la causa di cortocircuiti, dispersioni di corrente e scatti improvvisi del salvavita e ripariamo il guasto.'],
+['Sostituzione componenti','M4 8Q4 4 8 4H32Q36 4 36 8V32Q36 36 32 36H8Q4 36 4 32ZM31 20A11 11 0 1 1 9 20A11 11 0 1 1 31 20ZM16 18V22M24 18V22','Sostituiamo prese danneggiate, interruttori, lampadari, salvavita e quadri elettrici obsoleti.'],
+['Pronto intervento','M8 30V20A12 12 0 0 1 32 20V30M4 30H36V36H4ZM20 2V4M3 7L6 10M37 7L34 10M14 21Q14 15 20 15','Offriamo assistenza urgente per blackout localizzati e malfunzionamenti pericolosi. Il modulo online non attiva il pronto intervento.'],
+['Messa a norma','M20 3L35 9V18Q35 30 20 37Q5 30 5 18V9ZM12 19L18 25 28 14','Verifichiamo gli impianti esistenti e adeguiamo le parti che non rispettano i requisiti di sicurezza applicabili, nel quadro del D.M. 37/2008.'],
+['Dichiarazione di conformità (DiCo)','M7 3H24L33 12V37H7ZM24 3V12H33M13 18H26M13 26L18 31 27 22','Al termine dei lavori per cui è prevista, dopo le verifiche di sicurezza e funzionalità, rilasciamo la dichiarazione di conformità per le opere realizzate.'],
+['Dichiarazione di rispondenza (DiRi)','M7 3H24L33 12V18M24 3V12H33M7 3V37H18M13 17H21M32 26A7 7 0 1 1 18 26A7 7 0 1 1 32 26ZM30 31L36 37','Per gli impianti realizzati prima del 27 marzo 2008, se la DiCo non è stata prodotta o non è più reperibile, valutiamo se è possibile rilasciare la DiRi. La firma spetta a un tecnico con i requisiti previsti dall’art. 7 del D.M. 37/2008, dopo sopralluogo e verifiche.']);
+const groups=[['Impianti e installazioni',0,10],['Manutenzione e riparazioni',10,13],['Sicurezza e certificazioni',13,16]];
+const service=document.getElementById('service'),list=document.getElementById('list');
+const pickToggle=document.getElementById('pickToggle'),panel=document.getElementById('pickPanel'),chosen=document.getElementById('chosen'),pickError=document.getElementById('pickError');
+const boxes=[],manualChoices=new Set();
+function addChoice(group,name){
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.name='servizi';box.value=name;box.autocomplete='off';
+ box.onchange=()=>{
+  if(box.checked)manualChoices.add(box);else manualChoices.delete(box);
+  refreshChoices();
+ };
+ boxes.push(box);label.append(box,name);group.append(label);
+}
+function setPanel(open){
+ panel.hidden=!open;pickToggle.setAttribute('aria-expanded',String(open));
+}
+function selectedServices(){return boxes.filter(box=>box.checked).map(box=>box.value)}
+function refreshChoices(){
+ for(const box of boxes)if(!manualChoices.has(box))box.checked=false;
+ const names=selectedServices();
+ pickToggle.textContent=names.length===0?'Scegli uno o più servizi':names.length===1?'1 servizio selezionato':names.length+' servizi selezionati';
+ chosen.replaceChildren();
+ for(const box of boxes.filter(b=>b.checked)){
+  const chip=document.createElement('button');chip.type='button';chip.textContent=box.value;chip.setAttribute('aria-label','Rimuovi '+box.value);
+  chip.onclick=()=>{manualChoices.delete(box);box.checked=false;refreshChoices();pickToggle.focus()};
+  chosen.append(chip);
+ }
+ urgentNote.hidden=!boxes[12].checked;
+ pickError.textContent='';
+ updateRequest();
+}
+
+pickToggle.onclick=()=>setPanel(panel.hidden);
+document.getElementById('pickDone').onclick=()=>{setPanel(false);pickToggle.focus()};
+document.getElementById('clearChoices').onclick=()=>{manualChoices.clear();boxes.forEach(b=>b.checked=false);refreshChoices()};
+panel.onkeydown=e=>{if(e.key==='Escape'){setPanel(false);pickToggle.focus()}};
+for(const [title,start,end] of groups){
+ const group=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=title;group.append(legend);service.append(group);
+ const block=document.createElement('section');block.innerHTML='<h3>'+title+'</h3>';list.append(block);
+ items.slice(start,end).forEach(([name,d,desc],offset)=>{
+ const i=start+offset;
+ addChoice(group,name);
+ block.insertAdjacentHTML('beforeend','<details><summary><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'+name+'</summary><p>'+desc+'</p>'+(i===12?'':'<a href="#preventivo">Vai al modulo ↗</a>')+'</details>');
+
+ });
+}
+addChoice(service,'Altro intervento');
+const urgentNote=document.createElement('p');
+urgentNote.textContent='Questo modulo non invia richieste urgenti e non attiva il pronto intervento.';
+chosen.after(urgentNote);
+const messageField=document.getElementById('info'),feedback=document.getElementById('result');
+let lastLead='', notes='', greeting='Buongiorno Impiantel, vorrei un preventivo';
+const listFormatter=new Intl.ListFormat('it',{style:'long',type:'conjunction'});
+function updateRequest(){
+ const names=listFormatter.format(selectedServices());
+ const city=confirmedCity||comune.value.trim();
+ const lead=(names||city)?greeting+(names?' per '+names:'')+(city?' a '+city:'')+'.':'';
+ if(lastLead===lead)return;
+ lastLead=lead;
+ messageField.value=(lead?lead+'\n\n':'')+notes;
+ messageField.setCustomValidity('');
+ messageField.scrollTop=0;
+ feedback.textContent='';
+}
+messageField.oninput=()=>{
+ feedback.textContent='';
+ messageField.setCustomValidity('');
+ const text=messageField.value;
+ if(!lastLead){notes=text;return}
+ const at=text.indexOf(lastLead);
+ if(at>=0){
+  notes=(text.slice(0,at)+text.slice(at+lastLead.length)).replace(/^\n\n/,'');
+  return;
+ }
+ const suffix=lastLead.slice(greeting.length);
+ const end=text.indexOf(suffix);
+ if(suffix.length>1&&end>0&&!text.slice(0,end).includes('\n')){
+  greeting=text.slice(0,end);
+  lastLead=greeting+suffix;
+  notes=text.slice(end+suffix.length).replace(/^\n\n/,'');
+  return;
+ }
+ const opening=text.split('\n')[0];
+ if(opening.startsWith(greeting)&&opening.includes('preventivo')){
+  notes=text.slice(opening.length).replace(/^\n\n/,'');
+  lastLead=opening;
+ }else notes=text;
+};
+refreshChoices();
+document.getElementById('area').textContent=zone;
+
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();
+ if(!selectedServices().length){setPanel(true);pickError.textContent='Scegli almeno un servizio.';pickToggle.focus();return}
+ if(!checkCity(false)){comune.reportValidity();return}
+ const msg=messageField.value.trim();
+ if(!msg){messageField.setCustomValidity('Inserisci la richiesta.');messageField.reportValidity();return}
+ const channel=e.submitter?.value;
+ if(channel==='whatsapp'||channel==='email'){
+  const whatsapp=channel==='whatsapp';
+  const subject='Richiesta di preventivo – '+confirmedCity;
+  const destination=whatsapp?'https://wa.me/'+phone+'?text='+encodeURIComponent(msg):
+    'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg.replace(/\n/g,'\r\n'));
+  feedback.textContent='Conferma l’invio in '+(whatsapp?'WhatsApp':'posta elettronica')+'. Se l’app non si apre, usa “Copia testo”.';
+  if(whatsapp)window.open(destination,'_blank','noopener,noreferrer');
+  else location.href=destination;
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(msg);
+  if(messageField.value.trim()===msg)feedback.textContent='Richiesta copiata. Puoi incollarla nel tuo messaggio.';
+ }catch{
+  messageField.focus();messageField.select();
+  feedback.textContent='Testo selezionato. Usa il comando Copia del dispositivo.';
+ }
+};
+const cards=[...document.querySelectorAll('#list details')];
+for(const point of document.querySelectorAll('[data-index]')){
+point.setAttribute('aria-label','Scopri '+point.textContent.slice(1));
+point.onclick=()=>{const card=cards[point.dataset.index];cards.forEach(c=>c.open=c===card);card.querySelector('summary').focus({preventScroll:true});card.scrollIntoView({block:'center'})}}
+const menuButton=document.getElementById('toggle'),navigation=document.querySelector('nav');
+menuButton.onclick=()=>menuButton.setAttribute('aria-expanded',navigation.classList.toggle('open'));
+navigation.onclick=()=>{navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
+if(location.pathname.split('/').pop().startsWith('contatti')&&!location.hash)location.replace('#contatti');
+if(location.hash==='#esterni')document.querySelector('[data-index="3"]').focus();
+window.addEventListener('pageshow',()=>{checkCity(false);refreshChoices()});
+})();
+</script></html>

@@ -1,0 +1,8 @@
+Impiantel — versione 34
+
+Estrai tutta la cartella e apri index.html nel browser. Non occorre installare dipendenze.
+Per pubblicare il sito su un hosting statico, carica il contenuto della cartella Impiantel mantenendo insieme pagine, immagini, font e script.
+
+Il codice HTML, gli stili CSS e la logica del modulo sono in index.html. Mantieni contatti.html uguale a index.html dopo ogni modifica. Il selettore giorno/notte usa luce.js e l’elenco dei comuni è in comuni.js. La verifica del comune è integrata nelle pagine HTML.
+
+Il modulo apre una bozza su WhatsApp o nell’app di posta. L’utente conferma l’invio. I collegamenti e la copia negli appunti dipendono dalle app e dalle autorizzazioni del browser.
